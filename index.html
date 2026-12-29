@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoTraPrivati - Auto usate in vendita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#/">Auto<span>TraPrivati</span></a>
+    <nav>
+      <a href="#/" id="nav-auto">Auto in vendita</a>
+      <a href="#/vendi" id="nav-vendi">Vendi auto</a>
+      <a href="#/messaggi" id="nav-messaggi">Messaggi</a>
+    </nav>
+  </header>
+
+  <p id="demo" class="banner" hidden>
+    <strong>Modalità demo:</strong> gli annunci restano solo su questo dispositivo.
+    Per farli vedere a tutti, configura <code>config.js</code> (vedi README).
+  </p>
+
+  <main>
+      <div id="accesso" class="riquadro" hidden>
+        <h2>Accedi per continuare</h2>
+        <form id="form-accesso">
+          <label>Email <input type="email" name="email" required autocomplete="email"></label>
+          <label>Password <input type="password" name="password" required minlength="8" autocomplete="current-password"></label>
+          <div class="azioni">
+            <button type="submit" name="azione" value="entra">Entra</button>
+            <button type="submit" name="azione" value="registra" class="secondario">Crea account</button>
+          </div>
+        </form>
+      </div>
+
+    <!-- AUTO IN VENDITA -->
+    <section id="pagina-auto">
+      <h1>Auto in vendita</h1>
+      <div class="filtri">
+        <input id="f-testo" type="search" placeholder="Scrivi cosa cerchi: es. Panda diesel Palermo" aria-label="Cerca">
+      </div>
+      <div id="lista" class="griglia"></div>
+    </section>
+
+    <!-- DETTAGLIO -->
+    <section id="pagina-dettaglio" hidden></section>
+
+    <!-- VENDI AUTO -->
+    <section id="pagina-vendi" hidden>
+      <h1>Vendi auto</h1>
+
+      <div id="area-vendita">
+        <p>1. Aggiungi foto o video della macchina (quanti ne vuoi).</p>
+        <div class="scelta">
+          <label class="pulsante-grande">📷 Foto
+            <input type="file" id="in-foto" accept="image/*" multiple class="nascosto">
+          </label>
+          <label class="pulsante-grande">🎥 Video
+            <input type="file" id="in-video" accept="video/*" multiple class="nascosto">
+          </label>
+        </div>
+        <div id="anteprime" class="anteprime"></div>
+
+        <form id="form-annuncio" hidden>
+          <h2>2. Descrizione della macchina</h2>
+          <p class="nota">Scrivi con parole tue. Gli esempi in grigio sono solo un aiuto.</p>
+
+          <label>Che macchina è
+            <input name="macchina" required maxlength="300" placeholder="Es. Fiat Panda 1.2 del 2018, bianca"></label>
+          <label>Prezzo
+            <input name="prezzo" required maxlength="300" placeholder="Es. 6.500 € trattabili"></label>
+          <label>Dove si trova
+            <input name="citta" required maxlength="300" placeholder="Es. Palermo, zona Mondello"></label>
+          <label>Da quanti proprietari viene
+            <input name="proprietari" required maxlength="300" placeholder="Es. Sono il secondo, prima era di mio zio"></label>
+          <label>Quanti km
+            <input name="km" required maxlength="300" placeholder="Es. 82.000 km, quasi tutti in città"></label>
+          <label>Va a benzina, diesel, elettrica, GPL…
+            <input name="alimentazione" required maxlength="300" placeholder="Es. Benzina e GPL, bombola cambiata nel 2024"></label>
+          <label>Cambio manuale o automatico
+            <input name="cambio" required maxlength="300" placeholder="Es. Manuale a 5 marce"></label>
+          <label>Idonea per neopatentati
+            <input name="neopatentati" required maxlength="300" placeholder="Es. Sì, 51 kW come scritto sul libretto"></label>
+
+          <fieldset>
+            <legend>Scadenze e stato amministrativo</legend>
+          <label>Data dell'ultima revisione
+            <input name="revisione" required maxlength="300" placeholder="Es. Fatta a marzo 2025"></label>
+          <label>Scadenza bollo
+            <input name="bollo" required maxlength="300" placeholder="Es. Pagato, scade a maggio 2027"></label>
+          <label>Scadenza assicurazione
+            <input name="assicurazione" required maxlength="300" placeholder="Es. Scade il 15/04/2027, oppure: non assicurata"></label>
+          <label>Fermi amministrativi
+            <input name="fermo" required maxlength="300" placeholder="Es. Nessun fermo, ho fatto la visura"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Targa e telaio</legend>
+            <p class="nota">Non vengono mostrati nell'annuncio pubblico. Puoi darli in chat a un compratore serio.</p>
+          <label>Numero di targa
+            <input name="targa" required maxlength="300" placeholder="Es. AB123CD"></label>
+          <label>Numero di telaio
+            <input name="telaio" required maxlength="300" placeholder="Es. ZFA31200000123456 (libretto, voce E)"></label>
+          </fieldset>
+
+          <label>Cronologia tagliandi
+            <textarea name="tagliandi" required maxlength="2000" rows="3" placeholder="Es. Tagliando ogni 15.000 km, l'ultimo a 75.000"></textarea></label>
+          <label>Lavori importanti già eseguiti
+            <textarea name="lavori" required maxlength="2000" rows="3" placeholder="Es. Frizione nuova nel 2025, gomme cambiate da poco"></textarea></label>
+          <label>Difetti piccoli
+            <textarea name="difetti" required maxlength="2000" rows="3" placeholder="Es. Un graffio sul paraurti dietro"></textarea></label>
+          <label>Come vuoi essere pagato
+            <textarea name="pagamenti" required maxlength="2000" rows="3" placeholder="Es. Bonifico o Revolut, piccolo acconto in contanti"></textarea></label>
+          <p class="nota">In Italia non si possono pagare in contanti 5.000 € o più.</p>
+
+          <label>Il tuo nome
+            <input name="venditore" required maxlength="300" placeholder="Es. Marco"></label>
+          <label>Telefono (facoltativo, visibile a tutti)
+            <input name="telefono" maxlength="300" placeholder="Es. 333 1234567, chiamare dopo le 18. Puoi usare solo la chat"></label>
+
+          <p id="errore" class="errore" role="alert"></p>
+          <button type="submit" id="pubblica">Metti in vendita</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MESSAGGI E CHAT -->
+    <section id="pagina-messaggi" hidden>
+      <h1>Messaggi</h1>
+      <div id="lista-chat"></div>
+    </section>
+
+    <section id="pagina-contatta" hidden>
+      <h1 id="contatta-titolo">Scrivi al venditore</h1>
+      <form id="form-contatta">
+        <label>Il tuo nome <input name="nome" required maxlength="60" placeholder="Es. Giulia"></label>
+        <label>Messaggio <textarea name="testo" required maxlength="2000" rows="4" placeholder="Es. Ciao, è ancora disponibile? Posso vederla sabato?"></textarea></label>
+        <button type="submit">Invia</button>
+      </form>
+    </section>
+
+    <section id="pagina-chat" hidden>
+      <p><a href="#/messaggi">← Tutti i messaggi</a></p>
+      <h2 id="chat-titolo"></h2>
+      <div id="messaggi" aria-live="polite"></div>
+      <form id="form-chat">
+        <input name="testo" required maxlength="2000" autocomplete="off" placeholder="Scrivi un messaggio…" aria-label="Messaggio">
+        <button type="submit">Invia</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Il pagamento avviene direttamente tra venditore e compratore: il sito non incassa denaro.
+    Prima di comprare, fai una visura al PRA.
+  </footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
