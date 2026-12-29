@@ -22,18 +22,6 @@
   </p>
 
   <main>
-      <div id="accesso" class="riquadro" hidden>
-        <h2>Accedi per continuare</h2>
-        <form id="form-accesso">
-          <label>Email <input type="email" name="email" required autocomplete="email"></label>
-          <label>Password <input type="password" name="password" required minlength="8" autocomplete="current-password"></label>
-          <div class="azioni">
-            <button type="submit" name="azione" value="entra">Entra</button>
-            <button type="submit" name="azione" value="registra" class="secondario">Crea account</button>
-          </div>
-        </form>
-      </div>
-
     <!-- AUTO IN VENDITA -->
     <section id="pagina-auto">
       <h1>Auto in vendita</h1>
@@ -118,6 +106,9 @@
             <input name="venditore" required maxlength="300" placeholder="Es. Marco"></label>
           <label>Telefono (facoltativo, visibile a tutti)
             <input name="telefono" maxlength="300" placeholder="Es. 333 1234567, chiamare dopo le 18. Puoi usare solo la chat"></label>
+
+          <label>Email (facoltativa, visibile a tutti)
+            <input name="email" type="email" maxlength="300" placeholder="Es. marco@esempio.it"></label>
 
           <p id="errore" class="errore" role="alert"></p>
           <button type="submit" id="pubblica">Metti in vendita</button>

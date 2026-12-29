@@ -42,6 +42,7 @@ function archivioDemo() {
   });
   return {
     async utente() { return { id: "demo" }; },
+    async accedi() {},
     async apriChat(a, nome) {
       const id = a.id;
       await esegui("readwrite", (s) => s.put({ id, titolo: a.dati.macchina, nome_compratore: nome, creato: Date.now() }), "chat");
@@ -107,9 +108,9 @@ async function archivioOnline() {
         .subscribe();
       return () => sb.removeChannel(canale);
     },
-    async entra(email, password, nuovo) {
-      const cred = { email, password };
-      check(await (nuovo ? sb.auth.signUp(cred) : sb.auth.signInWithPassword(cred)));
+    // Accesso invisibile: nessun account da creare
+    async accedi() {
+      if (!(await utente())) check(await sb.auth.signInAnonymously());
     },
     async lista() {
       const righe = check(await sb.from("annunci").select("*").order("creato", { ascending: false }));
@@ -251,7 +252,7 @@ async function disegnaDettaglio(id) {
     el("p", { className: "prezzo", textContent: `${prezzo(d.prezzo)} · ${d.citta}` }),
     el("div", { className: "galleria" }, ...a.media.map((m) => elementoMedia(m))),
     el("dl", {}, ...righe.map(([t, v]) => el("div", {}, el("dt", { textContent: t }), el("dd", { textContent: v })))),
-    el("p", { textContent: `Venditore: ${d.venditore}${d.telefono ? " · Telefono: " + d.telefono : ""}` })
+    el("p", { textContent: `Venditore: ${d.venditore}${d.telefono ? " · Telefono: " + d.telefono : ""}${d.email ? " · Email: " + d.email : ""}` })
   );
   if (!a.mio || !ONLINE) box.append(el("p", {},
     el("a", { className: "bottone", href: "#/contatta/" + a.id, textContent: "💬 Scrivi al venditore" })));
@@ -291,10 +292,8 @@ async function naviga() {
   for (const n of ["auto", "vendi", "messaggi"]) $("#nav-" + n).classList.toggle("attivo", n === attivo);
   window.scrollTo(0, 0);
   try {
-    const serveAccesso = !["auto", "dettaglio"].includes(pagina) && !(await store.utente());
-    $("#accesso").hidden = !serveAccesso;
-    if (serveAccesso) return mostra(null);
     mostra(pagina);
+    if (!["auto", "dettaglio"].includes(pagina)) await store.accedi();
 
     if (pagina === "auto") { annunci = await store.lista(); disegnaLista(); }
     if (pagina === "dettaglio") await disegnaDettaglio(id);
@@ -350,17 +349,6 @@ $("#form-chat").onsubmit = async (e) => {
     campo.value = "";
     await disegnaMessaggi();
   } catch (err) { alert("Messaggio non inviato: " + err.message); }
-};
-
-$("#form-accesso").onsubmit = async (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  try {
-    await store.entra(f.get("email"), f.get("password"), e.submitter?.value === "registra");
-    naviga();
-  } catch (err) {
-    alert("Accesso non riuscito: " + err.message);
-  }
 };
 
 $("#form-annuncio").onsubmit = async (e) => {
